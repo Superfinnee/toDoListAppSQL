@@ -24,20 +24,20 @@
         <th>Edit</th>
         <th>Delete</th>
     </tr>
-    <tbody></tbody>
-        {% for record in toDoList%}
+    <tbody>
+        {% for row in toDoList%}
             <tr>
-                <td id="id_column">{{ loop.index }}</td>
-                {% if loop.index0 == editIndex %}
+                <td id="id_column">{{ row[0] }}</td>
+                {% if row[0] == editIndex %}
                     <form action="{{ url_for('saveItem') }}" method="POST">
                         <td>
-                            <input type="text" name="newItem" value="{{ record.item }}">
-                            <input type="hidden" name="editIndex" value="{{ loop.index0 }}">
+                            <input type="text" name="newItem" value="{{ row[1] }}">
+                            <input type="hidden" name="editIndex" value="{{ row[0] }}">
                         </td>
                         <td>
                             <select name="newPriority">
                                 {% for priority in priorities%}
-                                    <option value="{{ priority }}" {% if priority == record.priority %}selected{% endif %}>{{ priority }}</option>
+                                    <option value="{{ priority }}" {% if priority == row[2] %}selected{% endif %}>{{ priority }}</option>
                                 {% endfor %}
                             </select>
                         </td>
@@ -46,18 +46,18 @@
                         </td>
                     </form>
                 {% else %}
-                    <td id="item_column">{{ record.item }}</td>
-                    <td>{{ record.priority }}</td>
+                    <td id="item_column">{{ row[1] }}</td>
+                    <td>{{ row[2] }}</td>
                     <td class="edit">
                         <form action="{{ url_for('editItem') }}" method="POST">
-                            <input type="hidden" name="edit" value="{{ loop.index0 }}">
+                            <input type="hidden" name="edit" value="{{ row[0] }}">
                             <button class="edit-btn" title="Edit">&#9998;</button>
                         </form>
                     </td>
                 {% endif %}
                 <td class="delete">
                     <form action="{{ url_for('delete_item') }}" method="POST">
-                        <input type="hidden" name="delete" value="{{ loop.index0 }}">
+                        <input type="hidden" name="delete" value="{{ row[0] }}">
                         <button class="delete-btn" title="Delete">&#128465;</button>
                     </form>
                 </td>
