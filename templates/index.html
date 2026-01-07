@@ -2,7 +2,12 @@
 
 {% block body %}
 
-<h1>Finn's To Do List</h1>
+<div class="logout-container">
+    <form action="{{ url_for('logout') }}" method="get" style="display: inline;">
+        <button type="submit">Logout</button>
+    </form>
+</div>
+<h1>{{username}}'s To Do List</h1>
 <div class="itemAdd">
     <form action="/updateList" method="post">
         <input autocomplete="off" autofocus name="item" placeholder="Task Description" type="text">

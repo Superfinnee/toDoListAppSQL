@@ -98,3 +98,19 @@ th, td {
         font-size: 1.5em;
     }
 }
+
+.logout-container button {
+    background-color: #035302;
+    color: white;
+    border: none;
+    margin-top: 2%;
+    margin-right: 5%;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.logout-container button:hover {
+    background-color: #035302;
+}

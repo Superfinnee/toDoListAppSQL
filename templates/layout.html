@@ -6,6 +6,15 @@
         <title>To Do List</title>
     </head>
     <body>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <ul class="flash-messages">
+                {% for category, message in messages %}
+                <li class="{{ category }}">{{ message }}</l1>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
     <div class="wrapper">
        {% block body %}
        {% endblock %}
